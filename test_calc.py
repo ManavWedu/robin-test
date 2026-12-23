@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import add, subtract, multiply, divide, evaluate
+from calc import add, subtract, multiply, divide, power, evaluate
 
 class TestAdd(unittest.TestCase):
     def test_add_zero(self):
@@ -39,6 +39,16 @@ class TestDivide(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     divide(1, zero)
 
+class TestPower(unittest.TestCase):
+    def test_power(self):
+        self.assertEqual(power(2, 3), 8)
+
+    def test_invalid_powers(self):
+        for a, b in ((0, -1), (-8, 0.5), (9, 9 ** 9), (2.0, 10000)):
+            with self.subTest(a=a, b=b):
+                with self.assertRaises(ValueError):
+                    power(a, b)
+
 class TestEvaluate(unittest.TestCase):
     def test_valid_expressions(self):
         cases = {
@@ -53,6 +63,20 @@ class TestEvaluate(unittest.TestCase):
             "2 * -3": -6,
             ".5 + 5.": 5.5,
             "  7  ": 7,
+            "2 ^ 3": 8,
+            "4 + 2 ^ 2 * 3": 16,
+            "2 * 3 ^ 2": 18,
+            "8 / 2 ^ 2": 2.0,
+            "2 ^ 3 ^ 2": 512,
+            "(2 ^ 3) ^ 2": 64,
+            "-2 ^ 2": -4,
+            "(-2) ^ 2": 4,
+            "2 ^ -2": 0.25,
+            "2 ^ -1 ^ 2": 0.5,
+            "4 ^ 0.5": 2.0,
+            "0 ^ 0": 1,
+            "1 ^ 9999999999": 1,
+            "(-1) ^ 9999999999": -1,
         }
         for expression, expected in cases.items():
             with self.subTest(expression=expression):
@@ -75,6 +99,12 @@ class TestEvaluate(unittest.TestCase):
             "9" * 400 + ".0",
             "9" * 400 + " / 1",
             "9" * 5000,
+            "2 ^", "^ 2", "2 ^ ^ 3",
+            "0 ^ -1",
+            "(-8) ^ 0.5",
+            "9 ^ 9 ^ 9",
+            "2.0 ^ 10000",
+            "^".join(["1"] * 1000),
         ]
         for expression in cases:
             with self.subTest(expression=expression[:30]):
@@ -92,8 +122,12 @@ class TestCommandLine(unittest.TestCase):
         result = self.run_calc("-(2.5 + 1) / 7")
         self.assertEqual((result.returncode, result.stdout), (0, "-0.5\n"))
 
+    def test_prints_power(self):
+        result = self.run_calc("4 + 2 ^ 2 * 3")
+        self.assertEqual((result.returncode, result.stdout), (0, "16\n"))
+
     def test_invalid_input(self):
-        for expression in ("2 +", "1 / 0", "*".join(["9" * 1000] * 5)):
+        for expression in ("2 +", "1 / 0", "9 ^ 9 ^ 9", "(-8) ^ 0.5", "*".join(["9" * 1000] * 5)):
             with self.subTest(expression=expression[:30]):
                 result = self.run_calc(expression)
                 self.assertEqual(result.returncode, 1)

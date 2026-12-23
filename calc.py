@@ -2,8 +2,11 @@ import math
 import re
 import sys
 
-# Limit on nested parentheses and stacked signs, well within Python's recursion limit.
+# Limit on nested parentheses, stacked signs and chained powers, well within Python's recursion limit.
 MAX_DEPTH = 100
+
+# Limit on the size of a whole-number power (about 30,000 digits).
+MAX_POWER_BITS = 100_000
 
 # A number (group 1) or any other single non-space character (group 2).
 TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d*)?|\.\d+)|(\S))", re.ASCII)
@@ -27,17 +30,33 @@ def divide(a, b):
     return a / b
 
 
+def power(a, b):
+    if a == 0 and b < 0:
+        raise ValueError("cannot divide by zero")
+    if isinstance(a, int) and isinstance(b, int) and abs(a) > 1:
+        # Check before calculating: a huge power would hang or use up memory.
+        if b > MAX_POWER_BITS / math.log2(abs(a)):
+            raise ValueError("number too large")
+    try:
+        result = a ** b
+    except OverflowError:
+        raise ValueError("number too large") from None
+    if isinstance(result, complex):
+        raise ValueError("result is not a real number")
+    return result
+
+
 def evaluate(expression):
     """Evaluate an arithmetic expression such as "2 + 3 * (4 - 1)".
 
-    Supports + - * /, parentheses, unary + and -, and decimals.
+    Supports + - * / ^ (power), parentheses, unary + and -, and decimals.
     Raises ValueError if the expression cannot be evaluated.
     """
     tokens = []
     for number, symbol in TOKEN.findall(expression):
         if number:
             tokens.append(float(number) if "." in number else int(number))
-        elif symbol in "+-*/()":
+        elif symbol in "+-*/^()":
             tokens.append(symbol)
         else:
             raise ValueError(f"unexpected character {symbol!r}")
@@ -81,6 +100,21 @@ def _operand(tokens, depth):
         return _operand(tokens, depth + 1)
     if token == "-":
         return -_operand(tokens, depth + 1)
+    tokens.append(token)
+    return _power(tokens, depth)
+
+
+def _power(tokens, depth):
+    base = _atom(tokens, depth)
+    if tokens and tokens[-1] == "^":
+        tokens.pop()
+        # The exponent may be signed or another power, so ^ groups from the right.
+        return power(base, _operand(tokens, depth + 1))
+    return base
+
+
+def _atom(tokens, depth):
+    token = tokens.pop()
     if token == "(":
         result = _sum(tokens, depth + 1)
         if not tokens or tokens.pop() != ")":
