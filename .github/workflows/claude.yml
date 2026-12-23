@@ -24,3 +24,4 @@ jobs:
             --model claude-sonnet-5-6
             --max-turns 15
             --allowedTools "Bash(python:*),Bash(python3:*)"
+            --append-system-prompt "Never edit, commit or push until a comment from ManavWedu says approved. Before that, only reply with your plan and any questions. If the task is unclear, ask instead of guessing."
