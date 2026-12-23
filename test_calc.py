@@ -1,9 +1,20 @@
+import subprocess
+import sys
 import unittest
-from calc import add, subtract, divide
+from pathlib import Path
+
+from calc import add, subtract, multiply, divide, evaluate
 
 class TestAdd(unittest.TestCase):
     def test_add_zero(self):
         self.assertEqual(add(2, 0), 2)
+
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+
+class TestMultiply(unittest.TestCase):
+    def test_multiply(self):
+        self.assertEqual(multiply(4, -3), -12)
 
 class TestSubtract(unittest.TestCase):
     def test_subtract(self):
@@ -27,3 +38,71 @@ class TestDivide(unittest.TestCase):
             with self.subTest(zero=zero):
                 with self.assertRaises(ValueError):
                     divide(1, zero)
+
+class TestEvaluate(unittest.TestCase):
+    def test_valid_expressions(self):
+        cases = {
+            "2 + 3 * (4 - 1)": 11,
+            "-(2.5 + 1) / 7": -0.5,
+            "2 * 3 + 4": 10,
+            "10 - 4 - 3": 3,
+            "8 / 4 / 2": 1.0,
+            "((1 + 2) * (3 + 4))": 21,
+            "-3 + +5": 2,
+            "--2": 2,
+            "2 * -3": -6,
+            ".5 + 5.": 5.5,
+            "  7  ": 7,
+        }
+        for expression, expected in cases.items():
+            with self.subTest(expression=expression):
+                self.assertEqual(evaluate(expression), expected)
+
+    def test_result_type(self):
+        self.assertIsInstance(evaluate("2 + 3"), int)
+        self.assertIsInstance(evaluate("6 / 3"), float)
+
+    def test_long_flat_expression(self):
+        self.assertEqual(evaluate("+".join(["1"] * 10000)), 10000)
+
+    def test_invalid_expressions(self):
+        cases = [
+            "", "   ", "2 +", "* 2", "(2 + 3", "2 + 3)", "()", "1 2",
+            "1.2.3", ".", "2(3)", "2 ** 3", "7 // 2", "5 % 2", "1e5",
+            "abc", "__import__('os')", "1 / 0", "1 / (2 - 2)",
+            "(" * 1000 + "1" + ")" * 1000,
+            "-" * 1000 + "1",
+            "9" * 400 + ".0",
+            "9" * 400 + " / 1",
+            "9" * 5000,
+        ]
+        for expression in cases:
+            with self.subTest(expression=expression[:30]):
+                with self.assertRaises(ValueError):
+                    evaluate(expression)
+
+class TestCommandLine(unittest.TestCase):
+    def run_calc(self, *args):
+        script = Path(__file__).with_name("calc.py")
+        return subprocess.run(
+            [sys.executable, str(script), *args], capture_output=True, text=True
+        )
+
+    def test_prints_result(self):
+        result = self.run_calc("-(2.5 + 1) / 7")
+        self.assertEqual((result.returncode, result.stdout), (0, "-0.5\n"))
+
+    def test_invalid_input(self):
+        for expression in ("2 +", "1 / 0", "*".join(["9" * 1000] * 5)):
+            with self.subTest(expression=expression[:30]):
+                result = self.run_calc(expression)
+                self.assertEqual(result.returncode, 1)
+                self.assertTrue(result.stderr.startswith("error: "))
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_wrong_argument_count(self):
+        self.assertEqual(self.run_calc().returncode, 2)
+        self.assertEqual(self.run_calc("1", "2").returncode, 2)
+
+if __name__ == "__main__":
+    unittest.main()
