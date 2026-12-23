@@ -16,15 +16,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
-          base_branch: ${{ contains(github.event.issue.labels.*.name, 'hotfix') && 'main' || 'develop' }}
-          branch_prefix: ${{ contains(github.event.issue.labels.*.name, 'hotfix') && 'hotfix/' || 'feature/' }}
-          branch_name_template: "{{prefix}}{{description}}"
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          base_branch: ${{ contains(github.event.issue.labels.*.name, 'hotfix') && 'main' || 'develop' }}
+          branch_prefix: ${{ contains(github.event.issue.labels.*.name, 'hotfix') && 'hotfix/' || 'feature/' }}
+          branch_name_template: "{{prefix}}{{description}}"
           claude_args: |
             --model claude-sonnet-5-6
-            --max-turns 15
+            --max-turns 30
             --allowedTools "Bash(python:*),Bash(python3:*)"
-            --append-system-prompt "Never edit, commit or push until a comment from ManavWedu says approved. Before that, only reply with your plan and any questions. If the task is unclear, ask instead of guessing."
+            --append-system-prompt "Never edit, commit or push until a comment from ManavWedu says approved. Before that, only reply with your plan and any questions. If the task is unclear, ask instead of guessing. After pushing changes, end your reply with a line starting ClickUp summary: followed by 2 or 3 plain sentences on what changed and what to test."
