@@ -82,6 +82,10 @@ def percentage(part, total):
     return part / total * 100
 
 
+def is_even(number):
+    return number % 2 == 0
+
+
 def _tokenize(expression):
     """Split an expression into numbers and operator characters.
 
