@@ -12,6 +12,10 @@ MAX_POWER_BITS = 100_000
 TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d*)?|\.\d+)|(\S))", re.ASCII)
 
 
+def absolute(a):
+    return abs(a)
+
+
 def add(a, b):
     return a + b
 

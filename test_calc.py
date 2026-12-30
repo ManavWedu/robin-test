@@ -3,7 +3,15 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import add, subtract, multiply, divide, modulo, power, evaluate
+from calc import absolute, add, subtract, multiply, divide, modulo, power, evaluate
+
+class TestAbsolute(unittest.TestCase):
+    def test_absolute(self):
+        self.assertEqual(absolute(5), 5)
+        self.assertEqual(absolute(-5), 5)
+        self.assertEqual(absolute(0), 0)
+        self.assertEqual(absolute(-3.5), 3.5)
+
 
 class TestAdd(unittest.TestCase):
     def test_add_zero(self):
