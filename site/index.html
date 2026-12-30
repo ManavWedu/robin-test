@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oak &amp; Ember Spirits</title>
+  <meta name="description" content="Oak &amp; Ember Spirits, a made-up neighbourhood bottle shop.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Not deferred: it marks returning visitors before the age check can paint. -->
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-box">
+      <p class="eyebrow">Oak &amp; Ember Spirits</p>
+      <div id="age-question">
+        <h2 id="age-title">Are you 21 or older?</h2>
+        <p>You must be of legal drinking age to enter this site.</p>
+        <div class="age-actions">
+          <button type="button" class="button" id="age-yes">Yes, I am 21+</button>
+          <button type="button" class="button button-ghost" id="age-no">No</button>
+        </div>
+      </div>
+      <p id="age-denied" role="alert" tabindex="-1" hidden>Sorry, you must be 21 or older to visit Oak &amp; Ember Spirits.</p>
+      <noscript><p>Please turn on JavaScript to confirm your age.</p></noscript>
+    </div>
+  </div>
+
+  <div id="page">
+    <header class="site-header">
+      <a class="logo" href="#home">Oak <span>&amp;</span> Ember</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+      <nav id="menu" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#bottles">Bottles</a>
+        <a href="#locations">Locations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Small-batch bottle shop</p>
+          <h1 id="hero-title">Aged in oak.<br>Finished by the fire.</h1>
+          <p>Hand-picked whiskey, gin, rum and agave spirits for slow evenings and good company.</p>
+          <a class="button" href="#bottles">See featured bottles</a>
+        </div>
+        <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+          <circle cx="150" cy="150" r="130" fill="#3a2114"/>
+          <circle cx="150" cy="150" r="100" fill="none" stroke="#6b3f22" stroke-width="6"/>
+          <circle cx="150" cy="150" r="72" fill="none" stroke="#6b3f22" stroke-width="3"/>
+          <path d="M150 62c10 40 58 58 58 108a58 58 0 0 1-116 0c0-28 17-42 25-62 6 16 12 22 20 26-5-30 2-50 13-72z" fill="#d9772b"/>
+          <path d="M150 140c6 22 30 32 30 58a30 30 0 0 1-60 0c0-24 22-34 30-58z" fill="#f4b860"/>
+        </svg>
+      </section>
+
+      <section class="section" id="bottles" aria-labelledby="bottles-title">
+        <h2 id="bottles-title">Featured bottles</h2>
+        <div class="cards">
+          <article class="card reveal" style="--liquid: #b5651d">
+            <svg viewBox="0 0 100 200" aria-hidden="true" focusable="false">
+              <rect x="40" y="6" width="20" height="20" rx="3" fill="#8a5a33"/>
+              <path d="M40 26h20v34c14 8 22 18 22 34v90a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8V94c0-16 8-26 22-34z" style="fill: var(--liquid)"/>
+              <rect x="28" y="108" width="44" height="50" rx="3" fill="#f6ead7"/>
+              <path d="M36 122h28M36 134h28M42 146h16" stroke="#2b1a10" stroke-width="3"/>
+            </svg>
+            <h3>Ember Reserve Bourbon</h3>
+            <p>Caramel, toasted oak and a warm, long finish.</p>
+            <p class="price">$48</p>
+          </article>
+          <article class="card reveal" style="--liquid: #7fa99b">
+            <svg viewBox="0 0 100 200" aria-hidden="true" focusable="false">
+              <rect x="38" y="10" width="24" height="18" rx="3" fill="#8a5a33"/>
+              <path d="M42 28h16v30l18 20v108a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V78l18-20z" style="fill: var(--liquid)"/>
+              <circle cx="50" cy="128" r="22" fill="#f6ead7"/>
+              <path d="M50 114v28M36 128h28" stroke="#2b1a10" stroke-width="3"/>
+            </svg>
+            <h3>Foxglove Dry Gin</h3>
+            <p>Juniper, citrus peel and a hint of garden herbs.</p>
+            <p class="price">$34</p>
+          </article>
+          <article class="card reveal" style="--liquid: #8c2f1b">
+            <svg viewBox="0 0 100 200" aria-hidden="true" focusable="false">
+              <rect x="40" y="14" width="20" height="24" rx="3" fill="#d9a441"/>
+              <path d="M42 38h16v26c22 6 30 24 30 46v72a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12v-72c0-22 8-40 30-46z" style="fill: var(--liquid)"/>
+              <rect x="24" y="118" width="52" height="40" rx="20" fill="#f6ead7"/>
+              <path d="M36 134h28M42 146h16" stroke="#2b1a10" stroke-width="3"/>
+            </svg>
+            <h3>Harbor Lantern Rum</h3>
+            <p>Molasses, baked spice and a touch of vanilla.</p>
+            <p class="price">$39</p>
+          </article>
+          <article class="card reveal" style="--liquid: #c9b458">
+            <svg viewBox="0 0 100 200" aria-hidden="true" focusable="false">
+              <rect x="39" y="8" width="22" height="22" rx="11" fill="#6b3f22"/>
+              <path d="M41 30h18v40h17a6 6 0 0 1 6 6v110a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V76a6 6 0 0 1 6-6h17z" style="fill: var(--liquid)"/>
+              <rect x="30" y="102" width="40" height="62" fill="#f6ead7"/>
+              <path d="M50 112l12 20H38zM38 150h24" fill="none" stroke="#2b1a10" stroke-width="3"/>
+            </svg>
+            <h3>Sol y Piedra Tequila</h3>
+            <p>Roasted agave, black pepper and bright lime.</p>
+            <p class="price">$52</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="locations" aria-labelledby="locations-title">
+        <h2 id="locations-title">Store locations</h2>
+        <ul class="locations">
+          <li>
+            <h3>Old Mill District</h3>
+            <address>12 Cooper Lane<br>Ashford Falls</address>
+            <p>Mon to Sat, 10am to 9pm</p>
+            <p>(555) 010-2140</p>
+          </li>
+          <li>
+            <h3>Harborside</h3>
+            <address>88 Lantern Wharf<br>Port Ember</address>
+            <p>Daily, 11am to 10pm</p>
+            <p>(555) 010-7712</p>
+          </li>
+          <li>
+            <h3>North Ridge</h3>
+            <address>401 Timber Road<br>Oakhollow</address>
+            <p>Tue to Sun, 12pm to 8pm</p>
+            <p>(555) 010-3968</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <p class="logo">Oak <span>&amp;</span> Ember Spirits</p>
+      <p>hello@oakandember.example</p>
+      <p>Please enjoy responsibly. A made-up store for demonstration only.</p>
+    </footer>
+  </div>
+</body>
+</html>
