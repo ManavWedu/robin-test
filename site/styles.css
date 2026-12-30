@@ -1,0 +1,393 @@
+:root {
+  --bg: #17100b;
+  --surface: #24180f;
+  --text: #f6ead7;
+  --muted: #c3ad91;
+  --accent: #e08a3c;
+  --line: #4a3120;
+  --header-height: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+/* Age check */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--bg);
+}
+
+.age-ok .age-gate {
+  display: none;
+}
+
+.age-box {
+  width: min(100%, 28rem);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.age-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+  padding: 0.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  margin: 5px 0;
+  background: currentColor;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.menu-toggle[aria-expanded="true"] .bar:nth-of-type(2) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .bar:nth-of-type(3) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .bar:nth-of-type(4) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Sections */
+.hero,
+.section,
+.site-footer {
+  padding-inline: max(1.25rem, (100% - 70rem) / 2);
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 3.5rem;
+  background: radial-gradient(circle at 80% 30%, #4a2812, transparent 60%);
+}
+
+.hero-copy p {
+  max-width: 32rem;
+  color: var(--muted);
+}
+
+.hero-copy .eyebrow {
+  color: var(--accent);
+}
+
+.hero-art {
+  width: min(100%, 22rem);
+  justify-self: center;
+}
+
+/* The fade waits for the age check so it is not played behind it. */
+.js .hero > * {
+  opacity: 0;
+}
+
+.js.age-ok .hero > * {
+  animation: fade-up 0.9s ease-out forwards;
+}
+
+.js.age-ok .hero > .hero-art {
+  animation-delay: 0.25s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.cards,
+.locations {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.card,
+.locations li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.card {
+  text-align: center;
+  transition: opacity 0.6s ease, transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+}
+
+.card svg {
+  height: 11rem;
+  transition: transform 0.3s ease;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card .price {
+  margin-bottom: 0;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.card:hover,
+.js .card.is-visible:hover {
+  transform: translateY(-0.5rem);
+  border-color: var(--accent);
+  box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.45);
+}
+
+.card:hover svg {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.locations {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+.site-footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Tablet and up */
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .locations {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: 1.3fr 1fr;
+    min-height: 34rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Small screens: hamburger menu */
+@media (max-width: 47.99rem) {
+  .js .menu-toggle {
+    display: block;
+  }
+
+  .js nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .js nav.is-open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 0.65rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .hero > *,
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover,
+  .js .card.is-visible:hover,
+  .card:hover svg {
+    transform: none;
+  }
+}
