@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import absolute, add, subtract, multiply, divide, modulo, power, average, minimum, maximum, percentage, evaluate, is_even
+from calc import absolute, add, subtract, multiply, divide, modulo, power, average, minimum, maximum, percentage, evaluate, is_even, is_odd
 
 
 class TestIsEven(unittest.TestCase):
@@ -16,6 +16,18 @@ class TestIsEven(unittest.TestCase):
         for number in (3, -1, 2.5, 10**30 + 1):
             with self.subTest(number=number):
                 self.assertIs(is_even(number), False)
+
+
+class TestIsOdd(unittest.TestCase):
+    def test_odd_numbers(self):
+        for number in (3, -1, 7.0, 10**30 + 1):
+            with self.subTest(number=number):
+                self.assertIs(is_odd(number), True)
+
+    def test_other_numbers(self):
+        for number in (4, 0, -2, 2.5, 10**30):
+            with self.subTest(number=number):
+                self.assertIs(is_odd(number), False)
 
 class TestAbsolute(unittest.TestCase):
     def test_absolute(self):
