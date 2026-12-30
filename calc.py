@@ -62,6 +62,12 @@ def average(numbers):
     return sum(numbers) / len(numbers)
 
 
+def minimum(numbers):
+    if len(numbers) == 0:
+        raise ValueError("cannot find the minimum of an empty list")
+    return min(numbers)
+
+
 def percentage(part, total):
     if total == 0:
         raise ValueError("total cannot be zero")
