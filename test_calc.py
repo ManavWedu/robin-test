@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import absolute, add, subtract, multiply, divide, modulo, power, evaluate
+from calc import absolute, square_root, add, subtract, multiply, divide, modulo, power, evaluate
 
 class TestAbsolute(unittest.TestCase):
     def test_absolute(self):
@@ -11,6 +11,22 @@ class TestAbsolute(unittest.TestCase):
         self.assertEqual(absolute(-5), 5)
         self.assertEqual(absolute(0), 0)
         self.assertEqual(absolute(-3.5), 3.5)
+
+
+class TestSquareRoot(unittest.TestCase):
+    def test_square_root(self):
+        self.assertEqual(square_root(0), 0.0)
+        self.assertEqual(square_root(1), 1.0)
+        self.assertEqual(square_root(4), 2.0)
+        self.assertAlmostEqual(square_root(2), 2 ** 0.5)
+        self.assertEqual(square_root(2.25), 1.5)
+
+    def test_square_root_negative(self):
+        for value in (-1, -0.5):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError) as caught:
+                    square_root(value)
+                self.assertEqual(str(caught.exception), "square root of a negative number")
 
 
 class TestAdd(unittest.TestCase):
