@@ -1,10 +1,10 @@
 :root {
-  --bg: #17100b;
-  --surface: #24180f;
-  --text: #f6ead7;
-  --muted: #c3ad91;
-  --accent: #e08a3c;
-  --line: #4a3120;
+  --bg: #f8f1e4;
+  --surface: #fffaf2;
+  --text: #2e1a1f;
+  --muted: #6b5550;
+  --accent: #7a1f33;
+  --line: #e6d6c3;
   --header-height: 4.25rem;
 }
 
@@ -204,7 +204,7 @@ nav a:hover {
   align-items: center;
   gap: 2rem;
   padding-block: 3.5rem;
-  background: radial-gradient(circle at 80% 30%, #4a2812, transparent 60%);
+  background: radial-gradient(circle at 80% 30%, #f1d9d6, transparent 60%);
 }
 
 .hero-copy p {
@@ -300,7 +300,7 @@ nav a:hover {
 .js .card.is-visible:hover {
   transform: translateY(-0.5rem);
   border-color: var(--accent);
-  box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.45);
+  box-shadow: 0 1rem 2rem rgb(74 20 34 / 0.16);
 }
 
 .card:hover svg {

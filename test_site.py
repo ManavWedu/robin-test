@@ -27,6 +27,17 @@ def read(name):
     return (SITE / name).read_text(encoding="utf-8")
 
 
+def luminance(color):
+    channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(first, second):
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
 class SiteTests(unittest.TestCase):
     def setUp(self):
         self.html = read("index.html")
@@ -71,6 +82,14 @@ class SiteTests(unittest.TestCase):
         toggle = next(a for a in self.page.tags("button") if a.get("id") == "menu-toggle")
         self.assertEqual(toggle["aria-controls"], "menu")
         self.assertEqual(toggle["aria-expanded"], "false")
+
+    def test_text_is_readable_on_its_background(self):
+        colors = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-f]{6});", self.css))
+        pairs = [(fg, bg) for fg in ("text", "muted", "accent") for bg in ("bg", "surface")]
+        for foreground, background in pairs:
+            with self.subTest(foreground=foreground, background=background):
+                # 4.5:1 is the WCAG AA minimum for body text.
+                self.assertGreaterEqual(contrast(colors[foreground], colors[background]), 4.5)
 
     def test_reduced_motion_is_respected(self):
         self.assertIn("prefers-reduced-motion: reduce", self.css)
