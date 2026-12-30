@@ -4,7 +4,7 @@ A small calculator that evaluates arithmetic expressions. It needs Python 3 and 
 
 ## Command line
 
-Pass the whole expression as one quoted argument:
+Pass the whole expression as one quoted arguments:
 
 ```console
 $ python calc.py "2 + 3 * (4 - 1)"
