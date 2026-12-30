@@ -56,6 +56,12 @@ def power(a, b):
     return result
 
 
+def average(numbers):
+    if len(numbers) == 0:
+        raise ValueError("cannot average an empty list")
+    return sum(numbers) / len(numbers)
+
+
 def evaluate(expression):
     """Evaluate an arithmetic expression such as "2 + 3 * (4 - 1)".
 
