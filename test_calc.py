@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import add, subtract, multiply, divide, power, evaluate
+from calc import add, subtract, multiply, divide, modulo, power, evaluate
 
 class TestAdd(unittest.TestCase):
     def test_add_zero(self):
@@ -38,6 +38,29 @@ class TestDivide(unittest.TestCase):
             with self.subTest(zero=zero):
                 with self.assertRaises(ValueError):
                     divide(1, zero)
+
+class TestModulo(unittest.TestCase):
+    def test_modulo(self):
+        self.assertEqual(modulo(10, 3), 1)
+        self.assertEqual(modulo(6, 3), 0)
+
+    def test_modulo_negative(self):
+        self.assertEqual(modulo(-7, 3), 2)
+        self.assertEqual(modulo(7, -3), -2)
+        self.assertEqual(modulo(-7, -3), -1)
+
+    def test_modulo_float(self):
+        self.assertAlmostEqual(modulo(7.5, 2.5), 0.0)
+        self.assertAlmostEqual(modulo(5.5, 2.0), 1.5)
+
+    def test_modulo_zero_dividend(self):
+        self.assertEqual(modulo(0, 5), 0)
+
+    def test_modulo_by_zero(self):
+        for zero in (0, 0.0):
+            with self.subTest(zero=zero):
+                with self.assertRaises(ValueError):
+                    modulo(1, zero)
 
 class TestPower(unittest.TestCase):
     def test_power(self):
