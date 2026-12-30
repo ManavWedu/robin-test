@@ -91,6 +91,16 @@ class SiteTests(unittest.TestCase):
                 # 4.5:1 is the WCAG AA minimum for body text.
                 self.assertGreaterEqual(contrast(colors[foreground], colors[background]), 4.5)
 
+    def test_homepage_heading(self):
+        heading = re.search(r'<h1 id="hero-title">(.*?)</h1>', self.html, re.S).group(1)
+        self.assertEqual(" ".join(re.sub(r"<[^>]+>", " ", heading).split()), "Good spirits, great company.")
+
+    def test_accent_is_forest_green_without_wine_red_leftovers(self):
+        self.assertIn("--accent: #1f4d32;", self.css)
+        old_colours = ("#7a1f33", "#c4677a", "#d8aab0", "#f3e0dc", "#f1d9d6", "74 20 34")
+        for old in old_colours:
+            self.assertNotIn(old, self.html + self.css)
+
     def test_reduced_motion_is_respected(self):
         self.assertIn("prefers-reduced-motion: reduce", self.css)
 
