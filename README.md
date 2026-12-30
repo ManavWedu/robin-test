@@ -15,6 +15,8 @@ $ python calc.py "4 + 2 ^ 2 * 3"
 16
 $ python calc.py "1 / 0"
 error: cannot divide by zero
+$ python calc.py "2 ** 3"
+error: ** is not supported. Use ^ for a power, as in 2 ^ 3.
 ```
 
 The exit status is 0 on success, 1 if the expression cannot be evaluated and 2 if the number of arguments is wrong.
