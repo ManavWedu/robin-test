@@ -90,6 +90,10 @@ def is_odd(number):
     return number % 2 == 1
 
 
+def is_negative(number):
+    return number < 0
+
+
 def _tokenize(expression):
     """Split an expression into numbers and operator characters.
 
