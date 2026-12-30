@@ -62,6 +62,12 @@ def average(numbers):
     return sum(numbers) / len(numbers)
 
 
+def percentage(part, total):
+    if total == 0:
+        raise ValueError("total cannot be zero")
+    return part / total * 100
+
+
 def evaluate(expression):
     """Evaluate an arithmetic expression such as "2 + 3 * (4 - 1)".
 

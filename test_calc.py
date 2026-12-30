@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import absolute, add, subtract, multiply, divide, modulo, power, average, evaluate
+from calc import absolute, add, subtract, multiply, divide, modulo, power, average, percentage, evaluate
 
 class TestAbsolute(unittest.TestCase):
     def test_absolute(self):
@@ -101,6 +101,28 @@ class TestAverage(unittest.TestCase):
     def test_average_empty(self):
         with self.assertRaisesRegex(ValueError, "empty"):
             average([])
+
+class TestPercentage(unittest.TestCase):
+    def test_percentage(self):
+        self.assertEqual(percentage(1, 4), 25)
+        self.assertEqual(percentage(5, 5), 100)
+        self.assertEqual(percentage(0, 5), 0)
+        self.assertIsInstance(percentage(1, 4), float)
+
+    def test_percentage_negative(self):
+        self.assertEqual(percentage(-25, 100), -25)
+        self.assertEqual(percentage(25, -100), -25)
+        self.assertEqual(percentage(-1, -4), 25)
+
+    def test_percentage_float(self):
+        self.assertAlmostEqual(percentage(1, 3), 100 / 3)
+        self.assertAlmostEqual(percentage(0.5, 2.5), 20)
+
+    def test_percentage_zero_total(self):
+        for zero in (0, 0.0):
+            with self.subTest(zero=zero):
+                with self.assertRaisesRegex(ValueError, "zero"):
+                    percentage(1, zero)
 
 class TestEvaluate(unittest.TestCase):
     def test_valid_expressions(self):
