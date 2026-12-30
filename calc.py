@@ -30,6 +30,12 @@ def divide(a, b):
     return a / b
 
 
+def modulo(a, b):
+    if b == 0:
+        raise ValueError("cannot divide by zero")
+    return a % b
+
+
 def power(a, b):
     if a == 0 and b < 0:
         raise ValueError("cannot divide by zero")
