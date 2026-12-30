@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import absolute, add, subtract, multiply, divide, modulo, power, evaluate
+from calc import absolute, add, subtract, multiply, divide, modulo, power, average, evaluate
 
 class TestAbsolute(unittest.TestCase):
     def test_absolute(self):
@@ -79,6 +79,28 @@ class TestPower(unittest.TestCase):
             with self.subTest(a=a, b=b):
                 with self.assertRaises(ValueError):
                     power(a, b)
+
+class TestAverage(unittest.TestCase):
+    def test_average(self):
+        self.assertEqual(average([2, 3, 7]), 4.0)
+        self.assertIsInstance(average([2, 3, 7]), float)
+        self.assertEqual(average([1, 2]), 1.5)
+
+    def test_average_negative(self):
+        self.assertEqual(average([-4, -6]), -5.0)
+        self.assertEqual(average([-2, 2]), 0.0)
+
+    def test_average_float(self):
+        self.assertAlmostEqual(average([0.1, 0.2]), 0.15)
+        self.assertAlmostEqual(average([1.5, 2.5, 3.5]), 2.5)
+
+    def test_average_one_item(self):
+        self.assertEqual(average([4]), 4.0)
+        self.assertIsInstance(average([4]), float)
+
+    def test_average_empty(self):
+        with self.assertRaisesRegex(ValueError, "empty"):
+            average([])
 
 class TestEvaluate(unittest.TestCase):
     def test_valid_expressions(self):
