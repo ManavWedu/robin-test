@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from calc import absolute, add, subtract, multiply, divide, modulo, power, average, minimum, percentage, evaluate
+from calc import absolute, add, subtract, multiply, divide, modulo, power, average, minimum, maximum, percentage, evaluate
 
 class TestAbsolute(unittest.TestCase):
     def test_absolute(self):
@@ -123,6 +123,26 @@ class TestMinimum(unittest.TestCase):
     def test_minimum_empty(self):
         with self.assertRaisesRegex(ValueError, "empty"):
             minimum([])
+
+class TestMaximum(unittest.TestCase):
+    def test_maximum(self):
+        self.assertEqual(maximum([2, 7, 3]), 7)
+        self.assertIsInstance(maximum([2, 7, 3]), int)
+
+    def test_maximum_negative(self):
+        self.assertEqual(maximum([-4, -6]), -4)
+        self.assertEqual(maximum([-2, 2]), 2)
+
+    def test_maximum_float(self):
+        self.assertAlmostEqual(maximum([0.1, 0.2]), 0.2)
+        self.assertAlmostEqual(maximum([1.5, 3.5, 2.5]), 3.5)
+
+    def test_maximum_one_item(self):
+        self.assertEqual(maximum([4]), 4)
+
+    def test_maximum_empty(self):
+        with self.assertRaisesRegex(ValueError, "empty"):
+            maximum([])
 
 class TestPercentage(unittest.TestCase):
     def test_percentage(self):

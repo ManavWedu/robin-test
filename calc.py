@@ -70,6 +70,12 @@ def minimum(numbers):
     return min(numbers)
 
 
+def maximum(numbers):
+    if len(numbers) == 0:
+        raise ValueError("cannot find the maximum of an empty list")
+    return max(numbers)
+
+
 def percentage(part, total):
     if total == 0:
         raise ValueError("total cannot be zero")
