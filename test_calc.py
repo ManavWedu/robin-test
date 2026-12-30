@@ -208,6 +208,46 @@ class TestEvaluate(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evaluate(expression)
 
+    def test_friendly_errors(self):
+        cases = {
+            "": "the expression is empty. Try something like 2 + 3.",
+            "   ": "the expression is empty. Try something like 2 + 3.",
+            "2 +": "the expression is incomplete. Finish it with a number or a parenthesis.",
+            "2 ** 3": "** is not supported. Use ^ for a power, as in 2 ^ 3.",
+            "2**3": "** is not supported. Use ^ for a power, as in 2 ^ 3.",
+            "7 // 2": "// is not supported. Use / for division.",
+            "5 % 2": "% is not supported.",
+            "abc": "the name 'abc' is not supported. Use numbers and + - * / ^ and parentheses.",
+            "1e5": "scientific notation is not supported. Write the number out in digits.",
+            "()": "the parentheses are empty.",
+            "(2 + 3": "a closing parenthesis is missing.",
+            "2 + 3)": "there is an extra closing parenthesis.",
+            "1 2": (
+                "a number or parenthesis showed up where an operator was needed. "
+                "Write the operator, as in 2 * (3)."
+            ),
+            "2(3)": (
+                "a number or parenthesis showed up where an operator was needed. "
+                "Write the operator, as in 2 * (3)."
+            ),
+            "1.2.3": "1.2.3 is not a single number.",
+            "0 ^ -1": "cannot raise zero to a negative power.",
+            "(-8) ^ 0.5": (
+                "that result is not a real number. "
+                "A negative number cannot take a fractional power."
+            ),
+            "9 ^ 9 ^ 9": "that number is too big to calculate.",
+            "(" * 1000 + "1" + ")" * 1000: (
+                "this expression is nested too deeply. The limit is 100."
+            ),
+            "1 / 0": "cannot divide by zero",
+        }
+        for expression, message in cases.items():
+            with self.subTest(expression=expression[:30]):
+                with self.assertRaises(ValueError) as caught:
+                    evaluate(expression)
+                self.assertEqual(str(caught.exception), message)
+
 class TestCommandLine(unittest.TestCase):
     def run_calc(self, *args):
         script = Path(__file__).with_name("calc.py")
@@ -231,9 +271,22 @@ class TestCommandLine(unittest.TestCase):
                 self.assertTrue(result.stderr.startswith("error: "))
                 self.assertNotIn("Traceback", result.stderr)
 
+    def test_explains_double_star(self):
+        result = self.run_calc("2 ** 3")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(
+            result.stderr,
+            "error: ** is not supported. Use ^ for a power, as in 2 ^ 3.\n",
+        )
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_wrong_argument_count(self):
-        self.assertEqual(self.run_calc().returncode, 2)
-        self.assertEqual(self.run_calc("1", "2").returncode, 2)
+        message = 'Give one expression in quotes. Example: python calc.py "2 + 3"\n'
+        for args in ((), ("1", "2")):
+            with self.subTest(args=args):
+                result = self.run_calc(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stderr, message)
 
 if __name__ == "__main__":
     unittest.main()
