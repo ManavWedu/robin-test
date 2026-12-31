@@ -96,9 +96,23 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(" ".join(re.sub(r"<[^>]+>", " ", heading).split()), "Good spirits, great company.")
 
     def test_homepage_button_text(self):
-        self.assertIn('<a class="button" href="#bottles">Browse bottles</a>', self.html)
-
         self.assertIn('<a class="button" href="#bottles">Shop now</a>', self.html)
+
+    def test_heading_then_button_slide_up_after_the_age_check(self):
+        self.assertRegex(self.css, r"\.js\.age-ok \.hero-copy > h1,\s*\.js\.age-ok \.hero-copy > \.button \{\s*animation-name: fade-up;")
+        self.assertRegex(self.css, r"\.js\.age-ok \.hero-copy > \.button \{\s*animation-delay: 0\.4s;")
+
+    def test_cards_appear_in_turn_after_the_age_check(self):
+        self.assertIn("revealInTurn(entry.target)", self.js)
+        self.assertEqual(self.js.count("setUpReveal();"), 2)
+
+    def test_card_lift_only_applies_where_hovering_is_possible(self):
+        hover = self.css.index("@media (hover: hover)")
+        self.assertGreater(self.css.index(".card:hover"), hover)
+
+    def test_button_glows_slowly(self):
+        self.assertRegex(self.css, r"\.hero \.button::after \{[^}]*animation: glow 4s ease-in-out infinite;")
+
     def test_footer_text(self):
         footer = re.search(r"<footer[^>]*>(.*?)</footer>", self.html, re.S).group(1)
         self.assertIn("<p>Cheers from our shop</p>", footer)
