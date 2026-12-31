@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oak &amp; Ember Spirits</title>
-  <meta name="description" content="Oak &amp; Ember Spirits, a made-up neighbourhood bottle shop.">
+  <title>Oak &amp; Ember Spirits | Whiskey, Gin, Rum and Tequila</title>
+  <meta name="description" content="Whiskey, gin, rum and tequila from Oak &amp; Ember Spirits, a made-up neighbourhood bottle shop. See featured bottles, store locations and opening hours.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oak &amp; Ember Spirits">
+  <meta property="og:title" content="Oak &amp; Ember Spirits | Whiskey, Gin, Rum and Tequila">
+  <meta property="og:description" content="Whiskey, gin, rum and tequila from Oak &amp; Ember Spirits, a made-up neighbourhood bottle shop. See featured bottles, store locations and opening hours.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <!-- Not deferred: it marks returning visitors before the age check can paint. -->
   <script src="script.js"></script>
@@ -27,6 +32,8 @@
   </div>
 
   <div id="page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
       <a class="logo" href="#home">Oak <span>&amp;</span> Ember</a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
@@ -43,7 +50,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Small-batch bottle shop</p>
@@ -117,19 +124,19 @@
             <h3>Old Mill District</h3>
             <address>12 Cooper Lane<br>Ashford Falls</address>
             <p>Mon to Sat, 10am to 9pm</p>
-            <p>(555) 010-2140</p>
+            <p><a class="contact-link" href="tel:+15550102140">(555) 010-2140</a></p>
           </li>
           <li>
             <h3>Harborside</h3>
             <address>88 Lantern Wharf<br>Port Ember</address>
             <p>Daily, 11am to 10pm</p>
-            <p>(555) 010-7712</p>
+            <p><a class="contact-link" href="tel:+15550107712">(555) 010-7712</a></p>
           </li>
           <li>
             <h3>North Ridge</h3>
             <address>401 Timber Road<br>Oakhollow</address>
             <p>Tue to Sun, 12pm to 8pm</p>
-            <p>(555) 010-3968</p>
+            <p><a class="contact-link" href="tel:+15550103968">(555) 010-3968</a></p>
           </li>
         </ul>
       </section>
@@ -145,7 +152,7 @@
 
     <footer class="site-footer" id="contact">
       <p class="logo">Oak <span>&amp;</span> Ember Spirits</p>
-      <p>hello@oakandember.example</p>
+      <p><a class="contact-link" href="mailto:hello@oakandember.example">hello@oakandember.example</a></p>
       <p>Cheers from our shop</p>
     </footer>
   </div>

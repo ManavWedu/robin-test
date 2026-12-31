@@ -40,6 +40,8 @@
       rememberVerified();
       page.inert = false;
       root.classList.add("age-ok");
+      // The focused button is now hidden, which would drop keyboard users nowhere.
+      document.getElementById("main").focus({ preventScroll: true });
       setUpReveal();
     });
 

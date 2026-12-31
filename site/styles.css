@@ -92,6 +92,33 @@ a {
   color: var(--text);
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* An outline around the whole page content would only be noise. */
+#main:focus {
+  outline: none;
+}
+
+/* Padding makes a finger-sized target, at least 44px tall. */
+.contact-link {
+  display: inline-block;
+  padding-block: 0.65rem;
+}
+
 /* Age check */
 .age-gate {
   position: fixed;
