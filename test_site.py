@@ -59,7 +59,8 @@ class SiteTests(unittest.TestCase):
         ids = self.page.ids
         self.assertEqual(len(ids), len(set(ids)))
         for link in self.page.tags("a"):
-            self.assertIn(link["href"].lstrip("#"), ids)
+            if not link["href"].startswith(("tel:", "mailto:")):
+                self.assertIn(link["href"].lstrip("#"), ids)
 
     def test_script_only_uses_ids_that_exist(self):
         for element_id in re.findall(r'getElementById\("([^"]+)"\)', self.js):
@@ -69,7 +70,7 @@ class SiteTests(unittest.TestCase):
         for source in (self.html, self.css, self.js):
             self.assertNotRegex(source, r"""(https?:)?//[\w-]+\.|@import""")
         self.assertEqual([a["src"] for a in self.page.tags("script")], ["script.js"])
-        self.assertEqual([a["href"] for a in self.page.tags("link")], ["styles.css"])
+        self.assertEqual([a["href"] for a in self.page.tags("link")], ["favicon.svg", "styles.css"])
         self.assertEqual(self.page.tags("img"), [])
 
     def test_age_check(self):
@@ -128,6 +129,37 @@ class SiteTests(unittest.TestCase):
         old_colours = ("#7a1f33", "#c4677a", "#d8aab0", "#f3e0dc", "#f1d9d6", "74 20 34")
         for old in old_colours:
             self.assertNotIn(old, self.html + self.css)
+
+    def test_phone_numbers_and_email_can_be_tapped(self):
+        links = re.findall(r'<a class="contact-link" href="([^"]+)">([^<]+)</a>', self.html)
+        self.assertEqual(links, [
+            ("tel:+15550102140", "(555) 010-2140"),
+            ("tel:+15550107712", "(555) 010-7712"),
+            ("tel:+15550103968", "(555) 010-3968"),
+            ("mailto:hello@oakandember.example", "hello@oakandember.example"),
+        ])
+        self.assertRegex(self.css, r"\.contact-link \{[^}]*display: inline-block;\s*padding-block: 0\.65rem;")
+
+    def test_skip_link_comes_first_and_targets_the_content(self):
+        first = self.page.tags("a")[0]
+        self.assertEqual((first["class"], first["href"]), ("skip-link", "#main"))
+        main = self.page.tags("main")[0]
+        self.assertEqual((main["id"], main["tabindex"]), ("main", "-1"))
+        self.assertRegex(self.css, r"\.skip-link:focus \{\s*transform: none;")
+
+    def test_focus_moves_to_the_content_after_the_age_check(self):
+        self.assertRegex(self.js, r'page\.inert = false;[^}]*getElementById\("main"\)\.focus\(')
+
+    def test_search_and_link_preview_details(self):
+        title = re.search(r"<title>(.*?)</title>", self.html).group(1)
+        self.assertIn("Whiskey", title)
+        metas = self.page.tags("meta")
+        description = next(m["content"] for m in metas if m.get("name") == "description")
+        self.assertIn("made-up", description)
+        og = {m["property"]: m["content"] for m in metas if "property" in m}
+        self.assertEqual(og["og:title"], title.replace("&amp;", "&"))
+        self.assertEqual(og["og:description"], description)
+        self.assertTrue((SITE / "favicon.svg").is_file())
 
     def test_reduced_motion_is_respected(self):
         self.assertIn("prefers-reduced-motion: reduce", self.css)
