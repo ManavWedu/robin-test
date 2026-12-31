@@ -114,6 +114,7 @@ a {
 }
 
 /* Padding makes a finger-sized target, at least 44px tall. */
+.shop-link,
 .contact-link {
   display: inline-block;
   padding-block: 0.65rem;
