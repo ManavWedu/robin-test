@@ -124,6 +124,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn("<p>Mon to Sat, 11 am to 9 pm</p>", section.group(0))
         self.assertRegex(self.html[section.end():], r"^\s*</main>\s*<footer")
 
+    def test_gift_cards_sit_above_visit_us(self):
+        section = re.search(r'<section[^>]*id="gift-cards".*?</section>', self.html, re.S)
+        self.assertIn('<h2 id="gift-cards-title">Gift cards</h2>', section.group(0))
+        self.assertIn("<p>Gift cards are available in all our shops.</p>", section.group(0))
+        self.assertRegex(self.html[section.end():], r'^\s*<section[^>]*id="visit"')
+
     def test_accent_is_forest_green_without_wine_red_leftovers(self):
         self.assertIn("--accent: #1f4d32;", self.css)
         old_colours = ("#7a1f33", "#c4677a", "#d8aab0", "#f3e0dc", "#f1d9d6", "74 20 34")
