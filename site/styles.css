@@ -304,7 +304,8 @@ nav a:hover {
 }
 
 .card,
-.locations li {
+.locations li,
+.hours {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -362,6 +363,10 @@ nav a:hover {
 
 address {
   font-style: normal;
+}
+
+.hours {
+  text-align: center;
 }
 
 .site-footer {
