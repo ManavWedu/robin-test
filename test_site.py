@@ -97,6 +97,9 @@ class SiteTests(unittest.TestCase):
 
     def test_homepage_button_text(self):
         self.assertIn('<a class="button" href="#bottles">Shop now</a>', self.html)
+    def test_footer_text(self):
+        footer = re.search(r"<footer[^>]*>(.*?)</footer>", self.html, re.S).group(1)
+        self.assertIn("<p>Cheers from our shop</p>", footer)
 
     def test_accent_is_forest_green_without_wine_red_leftovers(self):
         self.assertIn("--accent: #1f4d32;", self.css)
