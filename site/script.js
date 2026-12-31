@@ -2,6 +2,7 @@
   "use strict";
 
   var AGE_KEY = "oakEmberAgeVerified";
+  var REVEAL_GAP_MS = 180;
   var root = document.documentElement;
 
   function isVerified() {
@@ -39,6 +40,7 @@
       rememberVerified();
       page.inert = false;
       root.classList.add("age-ok");
+      setUpReveal();
     });
 
     document.getElementById("age-no").addEventListener("click", function () {
@@ -91,10 +93,21 @@
       return;
     }
 
+    var nextRevealAt = 0;
+
+    function revealInTurn(item) {
+      var now = Date.now();
+      var revealAt = Math.max(now, nextRevealAt);
+      nextRevealAt = revealAt + REVEAL_GAP_MS;
+      setTimeout(function () {
+        item.classList.add("is-visible");
+      }, revealAt - now);
+    }
+
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          revealInTurn(entry.target);
           observer.unobserve(entry.target);
         }
       });
@@ -108,6 +121,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     setUpAgeGate();
     setUpMenu();
-    setUpReveal();
+    // Otherwise cards on tall screens would appear unseen, behind the age check.
+    if (root.classList.contains("age-ok")) {
+      setUpReveal();
+    }
   });
 })();

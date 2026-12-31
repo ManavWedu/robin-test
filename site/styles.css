@@ -222,16 +222,62 @@ nav a:hover {
 }
 
 /* The fade waits for the age check so it is not played behind it. */
-.js .hero > * {
+.js .hero-copy > *,
+.js .hero-art {
   opacity: 0;
 }
 
-.js.age-ok .hero > * {
-  animation: fade-up 0.9s ease-out forwards;
+.js.age-ok .hero-copy > *,
+.js.age-ok .hero-art {
+  animation: fade-in 0.9s ease-out forwards;
 }
 
-.js.age-ok .hero > .hero-art {
-  animation-delay: 0.25s;
+.js.age-ok .hero-copy > h1,
+.js.age-ok .hero-copy > .button {
+  animation-name: fade-up;
+}
+
+.js.age-ok .hero-copy > p:not(.eyebrow) {
+  animation-delay: 0.2s;
+}
+
+.js.age-ok .hero-copy > .button {
+  animation-delay: 0.4s;
+}
+
+.js.age-ok .hero-art {
+  animation-delay: 0.55s;
+}
+
+.hero .button {
+  position: relative;
+}
+
+/* Only the opacity of a fixed shadow is animated, which stays smooth on phones. */
+.hero .button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 1.25rem 0.3rem rgb(31 77 50 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  animation: glow 4s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fade-up {
@@ -267,7 +313,7 @@ nav a:hover {
 
 .card {
   text-align: center;
-  transition: opacity 0.6s ease, transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+  transition: opacity 0.6s ease, transform 0.45s ease, border-color 0.3s, box-shadow 0.3s;
 }
 
 .card svg {
@@ -296,15 +342,18 @@ nav a:hover {
   transform: none;
 }
 
-.card:hover,
-.js .card.is-visible:hover {
-  transform: translateY(-0.5rem);
-  border-color: var(--accent);
-  box-shadow: 0 1rem 2rem rgb(18 54 34 / 0.16);
-}
+/* Touch screens keep :hover after a tap, which would leave a card stuck lifted. */
+@media (hover: hover) {
+  .card:hover,
+  .js .card.is-visible:hover {
+    transform: translateY(-0.3rem);
+    border-color: var(--accent);
+    box-shadow: 0 0.75rem 1.75rem rgb(18 54 34 / 0.14);
+  }
 
-.card:hover svg {
-  transform: rotate(-4deg) scale(1.05);
+  .card:hover svg {
+    transform: rotate(-3deg) scale(1.03);
+  }
 }
 
 .locations {
@@ -379,7 +428,8 @@ address {
     transition: none !important;
   }
 
-  .js .hero > *,
+  .js .hero-copy > *,
+  .js .hero-art,
   .js .reveal {
     opacity: 1;
     transform: none;
