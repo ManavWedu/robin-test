@@ -71,7 +71,20 @@
 
       <section class="section" id="bottles" aria-labelledby="bottles-title">
         <h2 id="bottles-title">Featured bottles</h2>
-        <div class="cards">
+        <div class="bottle-search-wrap">
+          <label id="bottle-search-label" for="bottle-search">Find a bottle</label>
+          <input
+            type="search"
+            id="bottle-search"
+            name="bottle-search"
+            class="bottle-search"
+            autocomplete="off"
+            aria-labelledby="bottles-title bottle-search-label"
+            placeholder="Type a name or flavor..."
+          >
+        </div>
+        <p id="bottle-search-empty" class="bottle-search-empty" role="status" hidden>No bottles match your search.</p>
+        <div class="cards" id="bottles-cards">
           <article class="card reveal" style="--liquid: #b5651d">
             <svg viewBox="0 0 100 200" aria-hidden="true" focusable="false">
               <rect x="40" y="6" width="20" height="20" rx="3" fill="#8a5a33"/>

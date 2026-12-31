@@ -323,6 +323,38 @@ nav a:hover {
   padding-block: 3.5rem;
 }
 
+.bottle-search-wrap {
+  margin: 0 0 1.5rem;
+  max-width: 28rem;
+}
+
+.bottle-search-wrap label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.bottle-search {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.bottle-search::placeholder {
+  color: var(--muted);
+}
+
+.bottle-search-empty {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 .cards,
 .locations {
   display: grid;

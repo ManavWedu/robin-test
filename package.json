@@ -1,0 +1,8 @@
+{
+  "name": "robin-test",
+  "private": true,
+  "scripts": {
+    "test": "sh -c 'python -m unittest discover -v'",
+    "build": "python -c \"from pathlib import Path; assert Path('site/index.html').is_file()\""
+  }
+}

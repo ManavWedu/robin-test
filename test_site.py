@@ -185,6 +185,21 @@ class SiteTests(unittest.TestCase):
     def test_reduced_motion_is_respected(self):
         self.assertIn("prefers-reduced-motion: reduce", self.css)
 
+    def test_bottle_search_markup(self):
+        self.assertIn("bottle-search", self.page.ids)
+        self.assertIn("bottle-search-label", self.page.ids)
+        label = next(a for a in self.page.tags("label") if a.get("id") == "bottle-search-label")
+        self.assertEqual(label["for"], "bottle-search")
+        search = next(a for a in self.page.tags("input") if a.get("id") == "bottle-search")
+        self.assertEqual(search.get("type"), "search")
+        self.assertIn("bottles-title", search.get("aria-labelledby", "").split())
+
+    def test_bottle_search_filters_cards_in_script(self):
+        self.assertIn("setUpBottleSearch", self.js)
+        self.assertIn('getElementById("bottle-search")', self.js)
+        self.assertIn('getElementById("bottles-cards")', self.js)
+        self.assertIn("bottle-search-empty", self.js)
+
 
 if __name__ == "__main__":
     unittest.main()

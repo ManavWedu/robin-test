@@ -85,6 +85,43 @@
     });
   }
 
+  function setUpBottleSearch() {
+    var input = document.getElementById("bottle-search");
+    var cardsRoot = document.getElementById("bottles-cards");
+    var empty = document.getElementById("bottle-search-empty");
+    if (!input || !cardsRoot) {
+      return;
+    }
+
+    var cards = cardsRoot.querySelectorAll(".card");
+
+    function cardText(card) {
+      var heading = card.querySelector("h3");
+      var blurb = card.querySelector("p:not(.price)");
+      return ((heading && heading.textContent) || "") + " " + ((blurb && blurb.textContent) || "");
+    }
+
+    function applyFilter() {
+      var query = input.value.trim().toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var matches = !query || cardText(card).toLowerCase().indexOf(query) !== -1;
+        card.hidden = !matches;
+        if (matches) {
+          visible += 1;
+        }
+      });
+
+      if (empty) {
+        empty.hidden = visible > 0 || !query;
+      }
+    }
+
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("search", applyFilter);
+  }
+
   function setUpReveal() {
     var items = document.querySelectorAll(".reveal");
 
@@ -123,6 +160,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     setUpAgeGate();
     setUpMenu();
+    setUpBottleSearch();
     // Otherwise cards on tall screens would appear unseen, behind the age check.
     if (root.classList.contains("age-ok")) {
       setUpReveal();
