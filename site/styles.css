@@ -332,7 +332,8 @@ nav a:hover {
 
 .card,
 .locations li,
-.hours {
+.hours,
+.gift-cards {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -392,7 +393,8 @@ address {
   font-style: normal;
 }
 
-.hours {
+.hours,
+.gift-cards {
   text-align: center;
 }
 
