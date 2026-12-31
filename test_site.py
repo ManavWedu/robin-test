@@ -121,13 +121,16 @@ class SiteTests(unittest.TestCase):
     def test_visit_us_hours_sit_above_the_footer(self):
         section = re.search(r'<section[^>]*id="visit".*?</section>', self.html, re.S)
         self.assertIn('<h2 id="visit-title">Visit us</h2>', section.group(0))
-        self.assertIn("<p>Mon to Sat, 11 am to 9 pm</p>", section.group(0))
+        self.assertIn("<p>Hours differ by shop.</p>", section.group(0))
+        self.assertIn('<a class="shop-link" href="#locations">', section.group(0))
+        self.assertNotIn("11 am to 9 pm", self.html)
         self.assertRegex(self.html[section.end():], r"^\s*</main>\s*<footer")
 
     def test_gift_cards_sit_above_visit_us(self):
         section = re.search(r'<section[^>]*id="gift-cards".*?</section>', self.html, re.S)
         self.assertIn('<h2 id="gift-cards-title">Gift cards</h2>', section.group(0))
         self.assertIn("<p>Gift cards are available in all our shops.</p>", section.group(0))
+        self.assertIn('<a class="shop-link" href="#locations">Find a shop</a>', section.group(0))
         self.assertRegex(self.html[section.end():], r'^\s*<section[^>]*id="visit"')
 
     def test_accent_is_forest_green_without_wine_red_leftovers(self):
@@ -166,6 +169,18 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(og["og:title"], title.replace("&amp;", "&"))
         self.assertEqual(og["og:description"], description)
         self.assertTrue((SITE / "favicon.svg").is_file())
+
+    def test_top_menu_links_to_gift_cards_and_visit_us(self):
+        menu = re.search(r'<nav id="menu".*?</nav>', self.html, re.S).group(0)
+        links = re.findall(r'<a href="#([\w-]+)">([^<]+)</a>', menu)
+        self.assertEqual(links, [
+            ("home", "Home"),
+            ("bottles", "Bottles"),
+            ("locations", "Locations"),
+            ("gift-cards", "Gift cards"),
+            ("visit", "Visit us"),
+            ("contact", "Contact"),
+        ])
 
     def test_reduced_motion_is_respected(self):
         self.assertIn("prefers-reduced-motion: reduce", self.css)
