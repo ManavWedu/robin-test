@@ -95,6 +95,10 @@ class SiteTests(unittest.TestCase):
         heading = re.search(r'<h1 id="hero-title">(.*?)</h1>', self.html, re.S).group(1)
         self.assertEqual(" ".join(re.sub(r"<[^>]+>", " ", heading).split()), "Good spirits, great company.")
 
+    def test_footer_text(self):
+        footer = re.search(r"<footer[^>]*>(.*?)</footer>", self.html, re.S).group(1)
+        self.assertIn("<p>Cheers from our shop</p>", footer)
+
     def test_accent_is_forest_green_without_wine_red_leftovers(self):
         self.assertIn("--accent: #1f4d32;", self.css)
         old_colours = ("#7a1f33", "#c4677a", "#d8aab0", "#f3e0dc", "#f1d9d6", "74 20 34")
