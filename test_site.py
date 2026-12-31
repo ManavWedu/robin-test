@@ -95,6 +95,9 @@ class SiteTests(unittest.TestCase):
         heading = re.search(r'<h1 id="hero-title">(.*?)</h1>', self.html, re.S).group(1)
         self.assertEqual(" ".join(re.sub(r"<[^>]+>", " ", heading).split()), "Good spirits, great company.")
 
+    def test_homepage_button_text(self):
+        self.assertIn('<a class="button" href="#bottles">Browse bottles</a>', self.html)
+
     def test_footer_text(self):
         footer = re.search(r"<footer[^>]*>(.*?)</footer>", self.html, re.S).group(1)
         self.assertIn("<p>Cheers from our shop</p>", footer)
