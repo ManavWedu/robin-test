@@ -98,6 +98,7 @@ class SiteTests(unittest.TestCase):
     def test_homepage_button_text(self):
         self.assertIn('<a class="button" href="#bottles">Browse bottles</a>', self.html)
 
+        self.assertIn('<a class="button" href="#bottles">Shop now</a>', self.html)
     def test_footer_text(self):
         footer = re.search(r"<footer[^>]*>(.*?)</footer>", self.html, re.S).group(1)
         self.assertIn("<p>Cheers from our shop</p>", footer)
